@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dgameover001"]
+
+[ext_resource type="Script" path="res://Scripts/GameOver.gd" id="1_goscript"]
+[ext_resource type="FontFile" uid="uid://qgc4vi5osk7v" path="res://Assets/Fonts/Star Choco.ttf" id="2_font"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_goscript")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.78, 0.80, 0.83, 0.92)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
+theme_override_constants/separation = 24
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBox"]
+theme_override_colors/font_color = Color(0.18, 0.20, 0.23, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.3)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 64
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/VBox"]
+theme_override_colors/font_color = Color(0.25, 0.27, 0.30, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 36
+text = "Высота: 0 м"
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="CenterContainer/VBox"]
+theme_override_colors/font_color = Color(0.35, 0.38, 0.42, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 36
+text = "Рекорд: 0 м"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/VBox"]
+alignment = 1
+theme_override_constants/separation = 32
+
+[node name="RestartButton" type="Button" parent="CenterContainer/VBox/Buttons"]
+custom_minimum_size = Vector2(180, 60)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+text = "Заново"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/VBox/Buttons"]
+custom_minimum_size = Vector2(180, 60)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+text = "Меню"
+
+[connection signal="pressed" from="CenterContainer/VBox/Buttons/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/Buttons/MenuButton" to="." method="_on_menu_pressed"]

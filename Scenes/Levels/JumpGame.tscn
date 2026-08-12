@@ -5,16 +5,60 @@
 [ext_resource type="FontFile" uid="uid://qgc4vi5osk7v" path="res://Assets/Fonts/Star Choco.ttf" id="3_font"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_start"]
-size = Vector2(300, 16)
+size = Vector2(300, 14)
 
 [node name="JumpGame" type="Node2D" unique_id=1860977262]
 script = ExtResource("2_jumpgame")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=111111101]
+layer = -1
+
+[node name="Sky" type="ColorRect" parent="Background" unique_id=111111102]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.78, 0.80, 0.83, 1)
+
+[node name="BuildingLeft" type="ColorRect" parent="Background" unique_id=111111103]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 148.0
+offset_bottom = 700.0
+color = Color(0.27, 0.30, 0.34, 1)
+
+[node name="BuildingLeftInner" type="ColorRect" parent="Background" unique_id=111111108]
+offset_left = 148.0
+offset_top = 0.0
+offset_right = 178.0
+offset_bottom = 700.0
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="BuildingRight" type="ColorRect" parent="Background" unique_id=111111104]
+offset_left = 502.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 700.0
+color = Color(0.27, 0.30, 0.34, 1)
+
+[node name="BuildingRightInner" type="ColorRect" parent="Background" unique_id=111111109]
+offset_left = 472.0
+offset_top = 0.0
+offset_right = 502.0
+offset_bottom = 700.0
+color = Color(0.55, 0.58, 0.62, 1)
+
+[node name="BuildingRightFront" type="ColorRect" parent="Background" unique_id=111111105]
+offset_left = 530.0
+offset_top = 200.0
+offset_right = 640.0
+offset_bottom = 700.0
+color = Color(0.22, 0.25, 0.28, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=996304233]
 position = Vector2(320, 400)
 
 [node name="Player" parent="." unique_id=970852066 instance=ExtResource("1_player")]
-position = Vector2(536, 486)
+position = Vector2(320, 460)
 auto_jump = true
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1701820286]
@@ -26,12 +70,19 @@ position = Vector2(320, 540)
 shape = SubResource("RectangleShape2D_start")
 one_way_collision = true
 
-[node name="Visual" type="ColorRect" parent="Platforms/StartPlatform" unique_id=778939461]
+[node name="Top" type="ColorRect" parent="Platforms/StartPlatform" unique_id=778939461]
 offset_left = -150.0
-offset_top = -8.0
+offset_top = -7.0
 offset_right = 150.0
-offset_bottom = 8.0
-color = Color(0.25, 0.8, 0.3, 1)
+offset_bottom = 7.0
+color = Color(0.82, 0.84, 0.87, 1)
+
+[node name="Shadow" type="ColorRect" parent="Platforms/StartPlatform" unique_id=778939462]
+offset_left = -150.0
+offset_top = 7.0
+offset_right = 150.0
+offset_bottom = 14.0
+color = Color(0.50, 0.52, 0.56, 1)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=900580463]
 unique_name_in_owner = true
@@ -43,14 +94,14 @@ position = Vector2(320, 460)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -120.0
-offset_top = 16.0
-offset_right = 120.0
-offset_bottom = 64.0
-theme_override_colors/font_color = Color(1, 0.9, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
+offset_left = -160.0
+offset_top = 24.0
+offset_right = 160.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.18, 0.20, 0.23, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.5)
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 60
 text = "0 m"
 horizontal_alignment = 1
