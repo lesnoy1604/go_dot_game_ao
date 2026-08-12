@@ -24,6 +24,7 @@ position = Vector2(320, 540)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StartPlatform" unique_id=1213056667]
 shape = SubResource("RectangleShape2D_start")
+one_way_collision = true
 
 [node name="Visual" type="ColorRect" parent="Platforms/StartPlatform" unique_id=778939461]
 offset_left = -150.0

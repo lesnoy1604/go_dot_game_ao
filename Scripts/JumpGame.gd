@@ -15,6 +15,7 @@ var spawn_top_y: float
 
 func _ready():
 	player.global_position = Vector2(320, 460)
+	player.jump_force = 1100.0
 	start_y = player.global_position.y
 	camera.global_position = Vector2(320, start_y + 150)
 	spawn_top_y = start_y
@@ -78,6 +79,7 @@ func _spawn_platform(y: float):
 	var rect = RectangleShape2D.new()
 	rect.size = Vector2(width, PLAT_H)
 	shape_node.shape = rect
+	shape_node.one_way_collision = true
 	body.add_child(shape_node)
 
 	var visual = ColorRect.new()
