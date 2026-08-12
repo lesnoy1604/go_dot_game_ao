@@ -1,29 +1,101 @@
-# PLATFORMER 2D STARTER BY GAMES2PLAY STUDIOS
-Also available on [Godot Asset Store](https://store.godotengine.org/asset/g2playstudios/platformer-2d-starter-kit/) and [Asset Library](https://godotengine.org/asset-library/asset/2201)
+# Sky Jump
 
-This starter kit includes all the essential mechanics for your 2d platformer game. Using this kit,
-you will be able to make your own 2d platformer in no time.
+Вертикальный платформер в стиле Doodle Jump с корпоративной эстетикой. Персонаж-бизнесмен прыгает по бетонным платформам как можно выше — счёт растёт с набором высоты, рекорд сохраняется между сессиями.
 
-**This Kit Includes:**
-- Juicy Platformer Controller
-- Animated Player
-- 2 Demo Levels
-- Level Management
-- Score System
-- Sound Effects
+---
 
-The code is documented for better understanding and each script and function is documented with its purpose.
-The code is also beginner friendly, who wants to learn by diving directly into the coding game!
+## Требования
 
-## Screenshots
-![2D Platformer Starter Kit Splash](https://github.com/AdilDevStuff/2D-Platformer-Starter-Kit/assets/94475453/0714f861-5db9-4c49-a5a7-c00708c0f9b5)
-![2D Starter Platformer SS 1](https://github.com/AdilDevStuff/2D-Platformer-Starter-Kit/assets/94475453/566dafe8-273d-4b60-97f6-4b29930c9eca)
-![2D Starter Platformer SS 2](https://github.com/AdilDevStuff/2D-Platformer-Starter-Kit/assets/94475453/aab09d8c-b7d7-459e-9313-9ec62bd585b8)
+- [Godot Engine 4.x](https://godotengine.org/download) (Stable)
 
-## Credits
+---
 
-**2D Assets**
-www.Kenney.nl
+## Запуск
 
-**Sound Fx**
-Gdfxr (Sfxr plugin for godot)
+1. Клонировать репозиторий:
+   ```bash
+   git clone <url>
+   cd game_dot_go
+   ```
+
+2. Открыть Godot → **Import** → выбрать папку проекта (файл `project.godot` определится автоматически)
+
+3. Нажать **F5** или кнопку ▶ в редакторе — запустится главное меню
+
+Для запуска конкретной сцены — открыть её в редакторе и нажать **F6**
+
+---
+
+## Геймплей
+
+- **A / D** — движение влево/вправо
+- Персонаж **прыгает автоматически** при касании платформы
+- Выход за левый или правый край экрана — появляется с другой стороны
+- Падение ниже нижнего края экрана — конец игры
+- Счёт = набранная высота в метрах
+
+---
+
+## Что реализовано
+
+### Механика
+- Бесконечная процедурная генерация платформ
+- Платформы односторонние — можно прыгать сквозь них снизу
+- Камера следует игроку только вверх, никогда вниз
+- Wrap-around по горизонтали (как в Doodle Jump)
+- Нарастающий счёт по высоте в реальном времени
+
+### Интерфейс
+- Главное меню с отображением рекорда
+- Экран Game Over с результатом текущей сессии и рекордом
+- Рекорд сохраняется в файл (`user://jump_record.dat`) между запусками
+
+### Визуал
+- Корпоративный серый стиль по дизайн-референсу
+- Анимированный персонаж-бизнесмен с портфелем (Idle, Walk, Jump, Land)
+- Бетонные платформы с тенью
+- Частицы бетонной крошки при приземлении
+
+---
+
+## Структура проекта
+
+```
+game_dot_go/
+│
+├── Assets/
+│   ├── Fonts/               # Star Choco.ttf — игровой шрифт
+│   ├── Sound/FX/            # Звуки прыжка, смерти, монет
+│   ├── Spritesheet/
+│   │   ├── businessmen_handmade.png   # Спрайт персонажа (7 кадров, 384×512 каждый)
+│   │   └── platformerPack_character.png  # Оригинальный спрайт стартер-кита
+│   └── Textures/
+│       └── main_menu_bg.png  # Фон главного меню
+│
+├── Scenes/
+│   ├── Levels/
+│   │   ├── MainMenu.tscn    # Главное меню
+│   │   ├── JumpGame.tscn    # Основная игровая сцена
+│   │   └── GameOver.tscn    # Экран поражения
+│   ├── Managers/
+│   │   ├── AudioManager.tscn
+│   │   └── SceneTransition.tscn
+│   └── Prefabs/
+│       └── player.tscn      # Сборка персонажа
+│
+├── Scripts/
+│   ├── JumpGame.gd      # Генерация платформ, камера, счёт, смерть
+│   ├── player.gd        # Движение, прыжок, анимации, auto_jump
+│   ├── MainMenu.gd      # Загрузка рекорда, переход в игру
+│   ├── GameOver.gd      # Отображение результата, кнопки
+│   ├── GameManager.gd   # Autoload: глобальный счёт, смена сцен
+│   └── AudioManager.gd  # Autoload: звуковые эффекты
+│
+└── project.godot        # Настройки проекта Godot
+```
+
+---
+
+## Основан на
+
+[2D Platformer Starter Kit](https://github.com/AdilDevStuff/2D-Platformer-Starter-Kit) by Games2Play Studios (Godot 4.x, GDScript)

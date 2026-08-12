@@ -1,6 +1,6 @@
 extends Control
 
-@onready var best_label: Label = $CenterContainer/VBox/BestLabel
+@onready var best_label: Label = $Content/BestLabel
 
 const SAVE_PATH = "user://jump_record.dat"
 

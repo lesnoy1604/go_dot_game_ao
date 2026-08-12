@@ -2,6 +2,45 @@
 
 [ext_resource type="Script" path="res://Scripts/MainMenu.gd" id="1_mmscript"]
 [ext_resource type="FontFile" uid="uid://qgc4vi5osk7v" path="res://Assets/Fonts/Star Choco.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://cc2ll04n6flva" path="res://Assets/Spritesheet/businessmen_handmade.png" id="3_char"]
+[ext_resource type="Texture2D" uid="uid://d16rxnudfplh4" path="res://Assets/Textures/main_menu_bg.png" id="4_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+bg_color = Color(0.22, 0.25, 0.28, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.35, 0.38, 0.42, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.18, 0.20, 0.23, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_char"]
+atlas = ExtResource("3_char")
+region = Rect2(768, 0, 384, 512)
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -10,43 +49,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_mmscript")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.78, 0.80, 0.83, 1)
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_left = 0.5
+anchor_top = 0.22
+anchor_right = 0.5
+anchor_bottom = 0.22
+offset_left = -180.0
+offset_top = 110.0
+offset_right = 180.0
+offset_bottom = 200.0
+theme_override_constants/separation = 14
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
-theme_override_constants/separation = 32
-
-[node name="TitleLabel" type="Label" parent="CenterContainer/VBox"]
-theme_override_colors/font_color = Color(0.18, 0.20, 0.23, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 0.3)
-theme_override_constants/outline_size = 4
+[node name="BestLabel" type="Label" parent="Content"]
+theme_override_colors/font_color = Color(0.40, 0.43, 0.47, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 72
-text = "Sky Jump"
-horizontal_alignment = 1
-
-[node name="BestLabel" type="Label" parent="CenterContainer/VBox"]
-theme_override_colors/font_color = Color(0.35, 0.38, 0.42, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 26
 text = "Рекорд: 0 м"
 horizontal_alignment = 1
 
-[node name="PlayButton" type="Button" parent="CenterContainer/VBox"]
-custom_minimum_size = Vector2(250, 70)
+[node name="Spacer" type="Control" parent="Content"]
+custom_minimum_size = Vector2(0, 10)
+
+[node name="PlayButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(360, 62)
+focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_normal")
 text = "Играть"
 
-[connection signal="pressed" from="CenterContainer/VBox/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Content/PlayButton" to="." method="_on_play_pressed"]

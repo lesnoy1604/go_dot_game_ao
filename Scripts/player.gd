@@ -14,6 +14,8 @@ var jump_count : int = 2
 
 var is_grounded : bool = false
 var movement_enabled : bool = true
+var _land_timer: float = 0.0
+var _physics_delta: float = 0.0
 
 @onready var player_sprite = $AnimatedSprite2D
 @onready var particle_trails = $ParticleTrails
@@ -26,7 +28,8 @@ func _ready():
 
 # --------- BUILT-IN FUNCTIONS ---------- #
 
-func _physics_process(_delta):
+func _physics_process(delta):
+	_physics_delta = delta
 	movement()
 
 func _process(_delta):
@@ -55,8 +58,12 @@ func movement():
 # Handles jumping functionality
 func handle_jumping():
 	if auto_jump and is_on_floor():
-		jump()
+		_land_timer += _physics_delta
+		if _land_timer >= 0.1:
+			_land_timer = 0.0
+			jump()
 		return
+	_land_timer = 0.0
 	if Input.is_action_just_pressed("Jump") and movement_enabled:
 		if is_on_floor() and !double_jump:
 			jump()
@@ -73,9 +80,11 @@ func jump():
 # Handle Player Animations
 func player_animations():
 	particle_trails.emitting = false
-	
+
 	if is_on_floor():
-		if abs(velocity.x) > 0:
+		if auto_jump and _land_timer < 0.1:
+			player_sprite.play("Land")
+		elif abs(velocity.x) > 0:
 			particle_trails.emitting = true
 			player_sprite.play("Walk", 1.5)
 		else:
@@ -108,7 +117,7 @@ func respawn_tween():
 	var tween = create_tween()
 	tween.stop(); tween.play()
 	tween.tween_property(player_sprite, "scale", Vector2.ONE, 0.15) 
-	tween.parallel().tween_property(player_sprite, "position", Vector2(0,-48), 0.15)
+	tween.parallel().tween_property(player_sprite, "position", Vector2(0,-64), 0.15)
 
 func jump_tween():
 	var tween = create_tween()
